@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183b32">
+  <meta name="description" content="Dukaan ki chai sale ka private hisaab, isi phone mein.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Chai Hisab</title>
+  <style>
+    :root{color-scheme:light;--ink:#183b32;--muted:#748179;--cream:#f6f4ed;--paper:#fffefa;--line:#e9e8df;--green:#1b5948;--orange:#c76f3c;--shadow:0 12px 34px #233b2b12}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.app{max-width:1050px;margin:0 auto;padding:24px 22px 40px;min-height:100dvh}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:var(--ink);color:#f4d6a2;display:grid;place-items:center;font-size:25px}.brand h1{font-size:21px;margin:0;letter-spacing:-.5px}.brand p{font-size:12px;margin:3px 0 0;color:var(--muted)}.date-pill{font-size:13px;background:#fffefa;border:1px solid var(--line);padding:10px 14px;border-radius:99px;color:#56635a}.layout{display:grid;grid-template-columns:1fr 310px;gap:22px;align-items:start}.main,.side{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}.main{padding:28px}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:750;color:var(--orange);margin:0 0 8px}.main h2{font-size:27px;letter-spacing:-.8px;margin:0}.sub{color:var(--muted);font-size:14px;margin:7px 0 23px}.tea-list{display:grid;gap:12px}.tea{width:100%;min-height:82px;display:flex;align-items:center;justify-content:space-between;text-align:left;border:1px solid #e9e4d8;border-radius:18px;background:#fff;padding:16px 17px;color:var(--ink);transition:transform .12s,border-color .12s,background .12s}.tea:hover{border-color:#c6d5c6;background:#fbfcf6}.tea:active{transform:scale(.985)}.tea-left{display:flex;align-items:center;gap:13px}.cup{width:45px;height:45px;display:grid;place-items:center;background:#f5efe3;border-radius:14px;font-size:23px}.tea-name{font-size:16px;font-weight:700}.tea-note{font-size:12px;color:var(--muted);margin-top:3px}.price{font-size:25px;font-weight:800;color:var(--green)}.today{margin-top:23px;border-top:1px solid var(--line);padding-top:18px}.today-head{display:flex;justify-content:space-between;align-items:center}.today-head h3{font-size:14px;margin:0}.today-count{font-size:12px;color:var(--muted)}.today-total{font-weight:800;color:var(--green)}.latest{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.7}.side{padding:21px;position:sticky;top:18px}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.side h2{font-size:18px;margin:0}.side-icon{font-size:19px}.tabs{display:flex;background:#f3f2ec;padding:4px;border-radius:12px;gap:3px}.tab{flex:1;border:0;background:transparent;color:#6c776e;border-radius:9px;padding:9px 3px;font-weight:650;font-size:12px}.tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px #0000000b}.period-label{font-size:12px;color:var(--muted);margin:16px 0 8px}.period-select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);font:inherit;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.stat{padding:13px 12px;border-radius:14px;background:#f8f7f1}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:5px;letter-spacing:-.4px}.stat.revenue{background:#edf4ec}.stat.revenue strong{color:var(--green)}.price-counts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.price-count{padding:10px 5px;border-radius:12px;text-align:center;background:#fbf3e8;font-size:11px;color:#68736b}.price-count strong{display:block;color:var(--ink);font-size:16px;margin-top:4px}.history{margin-top:19px;border-top:1px solid var(--line);padding-top:15px}.history h3{font-size:13px;margin:0 0 10px}.rows{display:grid;gap:7px;max-height:310px;overflow:auto}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:10px;border-radius:10px;background:#faf9f4}.row span:first-child{color:#68736b}.row strong{font-size:12px;white-space:nowrap}.empty{color:var(--muted);font-size:12px;text-align:center;padding:14px 4px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,18px);background:#183b32;color:#fff;padding:12px 18px;border-radius:99px;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){.app{padding:17px 14px 30px}.top{margin-bottom:18px}.date-pill{font-size:11px;padding:8px 10px}.layout{grid-template-columns:1fr;gap:14px}.main{padding:22px 17px}.main h2{font-size:24px}.side{position:static;padding:19px}.tea{padding:14px}.side{order:2}}
+    @media(min-width:761px){.side{margin-top:0}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top"><div class="brand"><div class="logo" aria-hidden="true">☕</div><div><h1>Chai Hisab</h1><p>Aapki dukaan ka roz ka record</p></div></div><div class="date-pill" id="todayDate"></div></header>
+    <div class="layout">
+      <main class="main">
+        <p class="eyebrow">Nayi entry</p><h2>Kaunsi chai di?</h2><p class="sub">Chai par tap karte hi aaj ke hisaab mein jud jayegi.</p>
+        <div class="tea-list">
+          <button class="tea" data-price="10"><span class="tea-left"><span class="cup">☕</span><span><span class="tea-name">Chai</span><span class="tea-note" style="display:block">Ek cup</span></span></span><span class="price">₹10</span></button>
+          <button class="tea" data-price="15"><span class="tea-left"><span class="cup">☕</span><span><span class="tea-name">Chai</span><span class="tea-note" style="display:block">Ek cup</span></span></span><span class="price">₹15</span></button>
+          <button class="tea" data-price="20"><span class="tea-left"><span class="cup">☕</span><span><span class="tea-name">Chai</span><span class="tea-note" style="display:block">Ek cup</span></span></span><span class="price">₹20</span></button>
+        </div>
+        <section class="today"><div class="today-head"><h3>Aaj ka hisaab</h3><span class="today-count" id="todayCount"></span></div><div class="today-total" id="todayTotal" style="font-size:24px;margin-top:7px">₹0</div><p class="latest" id="latest"></p></section>
+      </main>
+      <aside class="side" id="dashboard"><div class="side-head"><h2>Dashboard</h2><span class="side-icon">📊</span></div>
+        <div class="tabs" role="tablist"><button class="tab active" data-mode="day">Din</button><button class="tab" data-mode="month">Mahina</button><button class="tab" data-mode="year">Saal</button></div>
+        <div class="period-label" id="periodLabel">Aaj ki tareekh</div><select class="period-select" id="periodSelect" aria-label="Tareekh chune"></select>
+        <div class="stats"><div class="stat revenue"><span>कुल बिक्री</span><strong id="revenue">₹0</strong></div><div class="stat"><span>कुल कप</span><strong id="cups">0</strong></div></div>
+        <div class="price-counts"><div class="price-count">₹10 ke cup<strong id="count10">0</strong></div><div class="price-count">₹15 ke cup<strong id="count15">0</strong></div><div class="price-count">₹20 ke cup<strong id="count20">0</strong></div></div>
+        <div class="history"><h3>Is period ka record</h3><div class="rows" id="rows"></div></div>
+      </aside>
+    </div>
+  </div><div class="toast" id="toast" role="status"></div>
+  <script>
+    const KEY='chai-hisab-v1';let sales=[];try{sales=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(sales))sales=[]}catch{sales=[]}
+    const $=s=>document.querySelector(s),fmt=new Intl.NumberFormat('en-IN');let mode='day';
+    const dateKey=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+    const now=new Date();$('#todayDate').textContent=new Intl.DateTimeFormat('hi-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);
+    function save(){localStorage.setItem(KEY,JSON.stringify(sales))}
+    function add(price){let d=new Date();sales.push({price,at:d.toISOString(),date:dateKey(d)});save();render();let t=$('#toast');t.textContent=`₹${price} ki chai record mein jud gayi`;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1600)}
+    document.querySelectorAll('.tea').forEach(b=>b.addEventListener('click',()=>add(Number(b.dataset.price))));
+    document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));setupSelect();render()}));
+    $('#periodSelect').addEventListener('change',render);
+    function setupSelect(){let s=$('#periodSelect'),today=dateKey(new Date());$('#periodLabel').textContent=mode==='day'?'Tareekh chune':mode==='month'?'Mahina chune':'Saal chune';let opts=[],first=sales.length?sales.reduce((a,x)=>x.date<a?x.date:a,sales[0].date):today;
+      if(mode==='day'){let d=new Date(first+'T00:00:00'),end=new Date();for(;d<=end;d.setDate(d.getDate()+1)){let k=dateKey(d);opts.unshift([k,new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'long',year:'numeric'}).format(d)])}s.value=today}
+      else if(mode==='month'){let d=new Date(first.slice(0,7)+'-01T00:00:00'),end=new Date();end.setDate(1);for(;d<=end;d.setMonth(d.getMonth()+1)){let k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;opts.unshift([k,new Intl.DateTimeFormat('hi-IN',{month:'long',year:'numeric'}).format(d)])}s.value=opts[0][0]}
+      else{let firstYear=Number(first.slice(0,4));for(let y=now.getFullYear();y>=firstYear;y--)opts.push([String(y),String(y)]);s.value=String(now.getFullYear())}
+      s.innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}
+    function render(){let today=dateKey(new Date()),todays=sales.filter(x=>x.date===today);$('#todayCount').textContent=`${todays.length} cup`;$('#todayTotal').textContent='₹'+fmt.format(todays.reduce((a,x)=>a+x.price,0));$('#latest').textContent=todays.length?'Aaj ki entries: '+todays.slice(-5).reverse().map(x=>'₹'+x.price).join(' · '):'Abhi aaj ki koi entry nahi hai.';
+      let value=$('#periodSelect').value||today,filtered=sales.filter(x=>mode==='day'?x.date===value:mode==='month'?x.date.startsWith(value):x.date.startsWith(value));let total=filtered.reduce((a,x)=>a+x.price,0);$('#revenue').textContent='₹'+fmt.format(total);$('#cups').textContent=fmt.format(filtered.length);[10,15,20].forEach(p=>$('#count'+p).textContent=fmt.format(filtered.filter(x=>x.price===p).length));
+      let ordered=filtered.slice().sort((a,b)=>b.at.localeCompare(a.at));$('#rows').innerHTML=ordered.length?ordered.map(x=>{let d=new Date(x.at);let stamp=new Intl.DateTimeFormat('hi-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}).format(d);return `<div class="row"><span>☕ ₹${x.price} · ${stamp}</span><strong>1 cup</strong></div>`}).join(''):'<div class="empty">Is period mein abhi koi record nahi.</div>'}
+    setupSelect();render();
+    if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  </script>
+</body>
+</html>
+
